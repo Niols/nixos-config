@@ -1,9 +1,8 @@
 { config, lib, ... }:
 
 let
-  inherit (lib) mkOption;
+  inherit (lib) mkOption mapAttrs;
   inherit (lib.types) types;
-  inherit (lib.attrsets) concatMapAttrs;
 
   backupJob = {
     options = {
@@ -46,7 +45,5 @@ in
     default = { };
   };
 
-  config.services.borgbackup.jobs = concatMapAttrs (name: job: {
-    "x-niols-${name}" = mkBackupJob name job;
-  }) config.x_niols.backupJobs;
+  config.services.borgbackup.jobs = mapAttrs mkBackupJob config.x_niols.backupJobs;
 }
