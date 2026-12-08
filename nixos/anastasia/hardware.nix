@@ -160,8 +160,13 @@ in
           pool = "unimportant";
         };
         WD_2TB_C = {
-          ## 2TB WD disk repurposed from D's work in 2025
+          ## 2TB WD disk repurposed from D's work in 2025 - died in Dec 2026
           device = "/dev/disk/by-id/ata-WDC_WD20EARS-00MVWB0_WD-WMAZA3541730";
+          pool = "unimportant";
+        };
+        Toshiba_2TB_A = {
+          ## 2TB Toshiba disk bought in Dec 2026
+          device = "/dev/disk/by-id/ata-TOSHIBA_MG04ACA200E_90IVK4QXFJSA";
           pool = "unimportant";
         };
         WD_1TB_A = {
