@@ -147,32 +147,42 @@ in
       ## NOTE: See `docs/zfs.md` on how to format a disk like disko would.
 
       mapAttrs (_: make100PercentZfsDisk) {
-        sata1 = {
+        ## ========== [ Plugged-in ] ==========
+
+        WD_2TB_A = {
           ## 2TB WD disk repurposed from D's work in 2025
           device = "/dev/disk/by-id/ata-WDC_WD20EARS-00MVWB0_WD-WMAZA3332695";
           pool = "unimportant";
         };
-        sata2 = {
+        WD_2TB_B = {
           ## 2TB WD disk repurposed from D's work in 2025
           device = "/dev/disk/by-id/ata-WDC_WD20EARS-00MVWB0_WD-WMAZA3532641";
           pool = "unimportant";
         };
-        sata3 = {
-          ## 2TB WD disk repurposed from D's work in 2025
+        WD_2TB_C = {
+          ## 2TB WD disk repurposed from D's work in 2025 - died in Dec 2026
           device = "/dev/disk/by-id/ata-WDC_WD20EARS-00MVWB0_WD-WMAZA3541730";
           pool = "unimportant";
         };
-        sata5 = {
-          ## 1TB WD disk bought in Nov 2026
-          device = "/dev/disk/by-id/ata-WDC_WD10EURX-83UY4Y0_WD-WCC4J4CA7TFR";
-          pool = "important";
+        Toshiba_2TB_A = {
+          ## 2TB Toshiba disk bought in Dec 2026
+          device = "/dev/disk/by-id/ata-TOSHIBA_MG04ACA200E_90IVK4QXFJSA";
+          pool = "unimportant";
         };
-        sata6 = {
+        WD_1TB_A = {
           ## 1TB WD disk repurposed from backup external drive in Mions
           device = "/dev/disk/by-id/ata-WDC_WD10EADX-00TDHB0_WD-WCAV5N783638";
           pool = "important";
         };
-        sata6_broken = {
+        WD_1TB_B = {
+          ## 1TB WD disk bought in Nov 2026
+          device = "/dev/disk/by-id/ata-WDC_WD10EURX-83UY4Y0_WD-WCC4J4CA7TFR";
+          pool = "important";
+        };
+
+        ## ========== [ Old disks ] ==========
+
+        Seagate_1TB_A = {
           ## 1TB Seagate disk repurposed from D's work in 2025 - died in Nov 2026
           device = "/dev/disk/by-id/ata-ST31000528AS_5VP7SV6M";
           pool = "important";

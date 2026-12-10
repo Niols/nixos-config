@@ -19,6 +19,7 @@ let
   nodeMetricsPort = 9000;
   processMetricsPort = 9256;
   zfsMetricsPort = 9134;
+  smartctlMetricsPort = 9633;
 
   ## The Prometheus port is entered manually into Grafana.
   prometheusPort = 9090;
@@ -61,9 +62,15 @@ in
         port = zfsMetricsPort;
       };
 
+      services.prometheus.exporters.smartctl = {
+        enable = true;
+        port = smartctlMetricsPort;
+      };
+
       ## Only open monitoring ports on the internal network.
       networking.firewall.interfaces."nebula.mesh".allowedTCPPorts = [
         zfsMetricsPort
+        smartctlMetricsPort
       ];
     })
 
@@ -144,6 +151,18 @@ in
             static_configs = [
               {
                 targets = [ "anastasia.internal:${toString zfsMetricsPort}" ];
+                labels = {
+                  machine = "anastasia";
+                  machineKind = "server";
+                };
+              }
+            ];
+          }
+          {
+            job_name = "smartctl";
+            static_configs = [
+              {
+                targets = [ "anastasia.internal:${toString smartctlMetricsPort}" ];
                 labels = {
                   machine = "anastasia";
                   machineKind = "server";
