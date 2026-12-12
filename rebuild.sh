@@ -621,10 +621,10 @@ reboot_gen ()
 reboot_remote_machines_callback ()
 {
     for deploy_target in $deploy_targets; do
-        run on_target "$deploy_target" reboot
+        run on_target "$deploy_target" systemctl reboot --when=+1s
     done
     info 'Done.'
-    sleep 1
+    sleep 2 # 1s delay + 1s margin
     info 'Waiting for machines to be up...'
 
     remaining_attempts=$number_of_ssh_attempts
@@ -655,7 +655,7 @@ reboot_remote_machines_callback ()
 }
 
 reboot_local_machine () {
-    reboot_gen '' run reboot
+    reboot_gen '' run systemctl reboot --when=+1s
 }
 
 reboot_remote_machines () {
