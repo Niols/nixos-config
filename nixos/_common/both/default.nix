@@ -40,6 +40,7 @@ in
     ./nfs.nix
     ./nginx.nix
     ./nix-cache.nix
+    ./packages.nix
     ./pairing.nix
     ./ssh.nix
     ./syncthing.nix
@@ -70,8 +71,6 @@ in
       torrent.enabledOn = "orianne";
       web.enabledOn = "helga";
     };
-
-    environment.systemPackages = config.x_niols.commonPackages;
 
     security.polkit.extraConfig = lib.mkIf (config.x_niols.polkitPasswordlessServices != [ ]) ''
       polkit.addRule(function (action, subject) {
