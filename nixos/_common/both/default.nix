@@ -2,6 +2,7 @@
   config,
   lib,
   machines,
+  inputs,
   ...
 }:
 
@@ -49,6 +50,7 @@ in
     ./torrent.nix
     ./users.nix
     ./web.nix
+    inputs.nix-index-database.nixosModules.default
   ];
 
   config = {
@@ -72,6 +74,7 @@ in
     };
 
     environment.systemPackages = config.x_niols.commonPackages;
+    programs.nix-index-database.comma.enable = true;
 
     security.polkit.extraConfig = lib.mkIf (config.x_niols.polkitPasswordlessServices != [ ]) ''
       polkit.addRule(function (action, subject) {
