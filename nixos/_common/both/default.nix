@@ -30,6 +30,7 @@ in
     ./dancelor.nix
     ./dns.nix
     ./ftp-server.nix
+    ./ghost.nix
     ./git-server.nix
     ./ids.nix
     ./matrix.nix
@@ -60,6 +61,7 @@ in
       dancelor.enabledOn = "orianne";
       dns.enabledOn = "orianne";
       ftp.enabledOn = "anastasia";
+      ghost.enabledOn = "helga";
       git.enabledOn = "anastasia";
       matrix.enabledOn = "helga";
       medias.enabledOn = "anastasia";
