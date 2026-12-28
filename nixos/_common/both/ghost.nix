@@ -33,7 +33,13 @@ in
     }))
 
     (mkIf config.x_niols.services.ghost.enabledOnThisServer ({
-      container.ghost = {
+      networking.nat = {
+        enable = true;
+        internalInterfaces = [ "ve-*" ]; # would be `ve-+` with iptables instead of nftables
+        externalInterface = "eth0";
+      };
+
+      containers.ghost = {
         autoStart = true;
         privateNetwork = true;
         hostAddress = "10.231.136.1";
@@ -46,6 +52,18 @@ in
 
         config = { pkgs, ... }: {
           system.stateVersion = "25.11";
+
+          users.users.ghost = {
+            group = "ghost";
+            isSystemUser = true;
+            home = "/var/lib/ghost";
+            # extraGroups = [ "wheel" ]; # for `sudo` ; FIXME: remove
+            packages = with pkgs; [
+              nodejs_22
+              ghost-cli
+            ];
+          };
+          users.groups.ghost = { };
 
           networking.firewall.allowedTCPPorts = [ 2368 ];
 
@@ -62,11 +80,6 @@ in
               }
             ];
           };
-
-          environment.systemPackages = [
-            pkgs.nodejs_22
-            pkgs.ghost-cli
-          ];
         };
       };
     }))
