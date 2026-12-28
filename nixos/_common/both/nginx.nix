@@ -40,6 +40,17 @@ in
     services.nginx = {
       enable = true;
 
+      ## FIXME: Re-enable, but also fix the configuration. To be done once other
+      ## modules of nixpkgs (eg. rutorrent) generate valid nginx configuration.
+      checkConfig.skips = [
+        "ssl_ecdh_curve"
+        "try_files_is_evil_too" # Nextcloud
+        "proxy_buffering_off" # Nextcloud
+        "default_server_flag" # Nextcloud
+        "add_header_redefinition" # Dancelor
+        "unanchored_regex" # rutorrent
+      ];
+
       ## The default `client_max_body_size` is 1M, which might not be enough for
       ## everything. In particular, JellyFin requires more for the posters etc.
       clientMaxBodySize = mkDefault "20M";
