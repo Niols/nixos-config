@@ -43,7 +43,8 @@ in
     })
 
     ## On the NFS server, ensure the right permissions are set for the
-    ## `/data/medias` endpoint.
+    ## `/data/medias` endpoint. Also, set up a tdarr for medias size
+    ## optimisation.
     ##
     (mkIf config.x_niols.services.nfs.enabledOnThisServer {
       systemd.services.fix-data-medias-permissions = {
@@ -63,6 +64,14 @@ in
           OnUnitActiveSec = "5min";
         };
       };
+
+      ## Set up tdarr to control medias sizes. The UI is to be accessed from the
+      ## Nebula mesh on its specific port.
+      services.tdarr = {
+        enable = true;
+        nodes.main = { };
+      };
+      networking.firewall.interfaces."nebula.mesh".allowedTCPPorts = [ 8265 ];
     })
   ];
 }
