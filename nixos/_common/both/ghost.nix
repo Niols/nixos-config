@@ -59,7 +59,7 @@ in
             home = "/var/lib/ghost";
             # extraGroups = [ "wheel" ]; # for `sudo` ; FIXME: remove
             packages = with pkgs; [
-              nodejs_22
+              nodejs_26
               ghost-cli
             ];
           };
