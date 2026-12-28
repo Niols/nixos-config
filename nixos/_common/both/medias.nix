@@ -11,10 +11,6 @@ in
         type = "CNAME";
         value = "${config.x_niols.services.medias.enabledOn}.niols.fr.";
       };
-      x_niols.dnsZoneEntries."niols.fr"."medias-old" = {
-        type = "CNAME";
-        value = "orianne.niols.fr.";
-      };
     })
 
     (mkIf config.x_niols.services.medias.enabledOnThisServer {
@@ -44,24 +40,6 @@ in
         repokeyFile = config.age.secrets.hester-jellyfin-backup-repokey.path;
         identityFile = config.age.secrets.hester-jellyfin-backup-identity.path;
       };
-    })
-
-    ## FIXME[June 2026]: The following is the legacy media server, kept in case
-    ## the new setup on Anastasia isn't up to standard.
-    ##
-    (mkIf (config.x_niols.thisMachinesName == "orianne") {
-      services.jellyfin = {
-        enable = true;
-        openFirewall = false;
-      };
-      services.nginx.virtualHosts.medias = {
-        serverName = "medias-old.niols.fr";
-        forceSSL = true;
-        enableACME = true;
-        ## from https://jellyfin.org/docs/general/networking/index.html
-        locations."/".proxyPass = "http://127.0.0.1:8096";
-      };
-      users.groups.medias.members = [ "jellyfin" ]; # for read access to medias
     })
 
     ## On the NFS server, ensure the right permissions are set for the
