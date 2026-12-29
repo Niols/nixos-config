@@ -1,4 +1,9 @@
-{ config, lib, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 
 let
   inherit (lib) mkMerge mkIf;
@@ -65,13 +70,14 @@ in
     })
 
     ## On the NFS server, ensure the right permissions are set for the
-    ## `/data/medias` endpoint.
+    ## `/data/medias` endpoint. Also set up a systemd unit that transcodes files
+    ## to 1080p AV1 if they have a bigger resolution or an old codec.
     ##
     (mkIf config.x_niols.services.nfs.enabledOnThisServer {
       systemd.services.fix-data-medias-permissions = {
         description = "Fix the permissions of the /data/medias shared directory";
         script = ''
-          chown -R root:medias /data/medias
+          chown -R medias:medias /data/medias
           chmod -R u=rwX,go=rX /data/medias
           chmod -R ug=rwX,o=rX /data/medias/scottish-ish   # syncthing \in medias needs write access
         '';
@@ -84,6 +90,23 @@ in
           OnBootSec = "5min";
           OnUnitActiveSec = "5min";
         };
+      };
+
+      systemd.services.transcodile = {
+        path = [ pkgs.ffmpeg ];
+        serviceConfig = {
+          Type = "exec";
+          User = "medias";
+          Group = "medias";
+          Nice = 19; # least possible CPU priority within its cgroup
+          CPUWeight = "idle"; # only idle CPU within the system slice
+          ExecStart = "${pkgs.python3}/bin/python -u ${./transcodile.py} /data/medias/movies /data/medias/shows";
+        };
+      };
+
+      systemd.timers.transcodile = {
+        wantedBy = [ "timers.target" ];
+        timerConfig.OnCalendar = "daily";
       };
     })
   ];
