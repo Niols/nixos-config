@@ -1,4 +1,9 @@
-{ config, lib, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 
 let
   inherit (lib) mkMerge mkIf;
@@ -65,7 +70,8 @@ in
     })
 
     ## On the NFS server, ensure the right permissions are set for the
-    ## `/data/medias` endpoint.
+    ## `/data/medias` endpoint. Also set up a systemd unit that recodes files to
+    ## 1080p HEVC.
     ##
     (mkIf config.x_niols.services.nfs.enabledOnThisServer {
       systemd.services.fix-data-medias-permissions = {
@@ -84,6 +90,22 @@ in
           OnBootSec = "5min";
           OnUnitActiveSec = "5min";
         };
+      };
+
+      systemd.services.transcodile = {
+        path = [ pkgs.ffmpeg ];
+        serviceConfig = {
+          Type = "oneshot";
+          User = "root";
+          Group = "medias";
+          Nice = 19; # least possible CPU priority
+          ExecStart = "${pkgs.python3}/bin/python -u ${./transcodile.py} /data/medias/movies /data/medias/shows";
+        };
+      };
+
+      systemd.timers.transcodile = {
+        wantedBy = [ "timers.target" ];
+        timerConfig.OnCalendar = "daily";
       };
     })
   ];
