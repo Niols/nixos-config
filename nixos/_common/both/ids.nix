@@ -37,7 +37,7 @@ let
     galene = 2006; # was 990 on Helga
     vsftpd = 2008;
     # ftp-nginx = 2009; # no user, but a group
-    # medias = 2010; # no user, but a group
+    medias = 2010;
   };
 
   normalUids = {
