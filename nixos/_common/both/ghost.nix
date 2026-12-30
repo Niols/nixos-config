@@ -35,7 +35,7 @@ in
     (mkIf config.x_niols.services.ghost.enabledOnThisServer ({
       networking.nat = {
         enable = true;
-        internalInterfaces = [ "ve-*" ]; # would be `ve-+` with iptables instead of nftables
+        internalInterfaces = [ "ve-+" ]; # would be `ve-*` with nftables instead of iptables
         externalInterface = "eth0";
       };
 
