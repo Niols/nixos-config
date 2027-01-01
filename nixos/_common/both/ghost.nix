@@ -53,19 +53,28 @@ in
         config = { pkgs, ... }: {
           system.stateVersion = "25.11";
 
+          programs.nix-ld.enable = true;
+
+          environment.systemPackages =
+            let
+              pkgs' = pkgs.extend (
+                final: _: {
+                  nodejs = final.nodejs_24;
+                }
+              );
+            in
+            with pkgs';
+            [
+              ghost-cli
+              nodejs
+              pnpm
+            ];
+
           users.users.ghost = {
             group = "ghost";
             isSystemUser = true;
             home = "/var/lib/ghost";
-            # extraGroups = [ "wheel" ]; # for `sudo` ; FIXME: remove
-            packages = with pkgs; [
-              nodejs_24
-              pnpm_11
-              (ghost-cli.override {
-                nodejs = nodejs_24;
-                pnpm_11 = pnpm_11;
-              })
-            ];
+            extraGroups = [ "wheel" ];
           };
           users.groups.ghost = { };
 
