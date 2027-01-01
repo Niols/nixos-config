@@ -45,7 +45,6 @@
         imports = [
           inputs.git-hooks.flakeModule
           ./nixos/flake-part.nix
-          ./keys/flake-part.nix
           ./secrets/flake-part.nix
           ./tests/flake-part.nix
           ./.github/workflows/flake-part.nix
@@ -80,7 +79,7 @@
             {
               x_niols.isWork = true;
               x_niols.isHeadless = true;
-              x_niols.agePublicKey = self.keys.homes.headless-work;
+              x_niols.agePublicKey = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIGig5cE4wVex/vWblgiE2WLoLrJg3VYILan66fjqU2OW";
               home.uid = 2067;
               home.username = "me";
               home.homeDirectory = "/home/me";

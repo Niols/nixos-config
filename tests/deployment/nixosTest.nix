@@ -29,9 +29,6 @@ let
   ## callPackage ./rebuild.nix ] with the right parameters, instead of
   ## having all this gymnastic.
 
-  ## FIXME: We should just add the keys to machines.nix and not bother
-  ## with this useless directory.
-
   sourceFileset = fileset.toSource {
     root = ../..;
     fileset = fileset.unions [
@@ -43,7 +40,6 @@ let
       ../../rebuild.nix # FIXME: remove once we have a cleaner way to integrate
       ../../rebuild.sh # FIXME: remove once we have a cleaner way to integrate
       ../../pkgs.nix # FIXME: remove once we have a cleaner way to integrate
-      ../../keys/keys.nix
 
       ./deployment.nix
       ./targetNode.nix
@@ -79,27 +75,10 @@ let
       +p2mmElcxVb66BQUj4P9AAAACHNuYWtlb2lsAQIDBAU=
       -----END OPENSSH PRIVATE KEY-----
     '';
-    deployer = ''
-      -----BEGIN OPENSSH PRIVATE KEY-----
-      b3BlbnNzaC1rZXktdjEAAAAABG5vbmUAAAAEbm9uZQAAAAAAAAABAAAAMwAAAAtzc2gtZW
-      QyNTUxOQAAACBBlGIMfzHhnPjnn6EAklY0Bpj9ILCMWlOzYOeu60/ksAAAAJAkDaUmJA2l
-      JgAAAAtzc2gtZWQyNTUxOQAAACBBlGIMfzHhnPjnn6EAklY0Bpj9ILCMWlOzYOeu60/ksA
-      AAAED/xkexT2CQRGYJOIOwgTFzJWr0apkeDY7HcHWN+RPirUGUYgx/MeGc+OefoQCSVjQG
-      mP0gsIxaU7Ng567rT+SwAAAACHNuYWtlb2lsAQIDBAU=
-      -----END OPENSSH PRIVATE KEY-----
-    '';
-  };
-
-  publicKeys = {
-    hello = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIN56MHP1TddoKNY+G+SvZWk/Wj4mw+HkIi8DkGshaSt1";
-    cowsay = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAINWUU0s88mE0aZnKQjOgmzwc+p2mmElcxVb66BQUj4P9";
-    deployer = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIEGUYgx/MeGc+OefoQCSVjQGmP0gsIxaU7Ng567rT+Sw";
   };
 
   rebuild = hostPkgs.callPackage ../../rebuild.nix {
     flakeRoot = "DUMMY";
-
-    keys = publicKeys;
 
     servers = {
       hello = {
@@ -107,6 +86,7 @@ let
         ipv4 = "hello"; # FIXME: so that rebuild just runs `ssh hello` - unclean
         kind = "server";
         cores = 1;
+        sshHostKey = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIN56MHP1TddoKNY+G+SvZWk/Wj4mw+HkIi8DkGshaSt1";
       };
 
       cowsay = {
@@ -114,6 +94,7 @@ let
         ipv4 = "cowsay"; # FIXME: so that rebuild just runs `ssh cowsay` - unclean
         kind = "server";
         cores = 1;
+        sshHostKey = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAINWUU0s88mE0aZnKQjOgmzwc+p2mmElcxVb66BQUj4P9";
       };
     };
   };

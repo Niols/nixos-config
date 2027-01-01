@@ -15,7 +15,7 @@ let
     ;
 
   secrets = import ./secrets.nix;
-  keys = import ../keys/keys.nix;
+  machines = import ../machines.nix;
 
   commonModule =
     { config, osConfig, ... }:
@@ -35,10 +35,10 @@ let
         // (
           if !(config ? home) then
             ## NixOS configuration
-            { default = keys.machines.${config.x_niols.thisMachinesName}; }
+            { default = machines.all.${config.x_niols.thisMachinesName}.ageKey; }
           else if osConfig != null then
             ## Home configuration where HM comes from NixOS module
-            { default = keys.homes."${osConfig.x_niols.thisMachinesName}-${config.home.username}"; }
+            { default = machines.all.${osConfig.x_niols.thisMachinesName}.userAgeKeys.${config.home.username}; }
           else
             { }
         );

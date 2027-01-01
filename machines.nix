@@ -4,6 +4,8 @@ let
     listToAttrs
     filter
     attrNames
+    attrValues
+    concatLists
     ;
 
   filterAttrs =
@@ -51,6 +53,12 @@ let
     ahlaya = {
       kind = "laptop";
       internalIndex = 4;
+
+      ageKey = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIO4pjB2awsCuMa/qnmYvN9IlM6cW+3KBNEMTfCSmOXmv";
+      userAgeKeys = {
+        niols = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAILGyPVhRxkhQn5KPrrb+oXaXnCLCwBQaYRq/7yVVjBbD";
+        work = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIJf135UBBJdHO+4fMGtuOUL1Epb+hVZvx10QRpwK2SOx";
+      };
     };
 
     anastasia = {
@@ -59,11 +67,15 @@ let
       localIpCidr = "192.168.1.11/24";
       internalIndex = 1;
       cores = 2;
+      ageKey = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIKwsTwZPO/8c4eY+5cBSo5ebMzhO7vFE022jEHTJsCWP";
+      sshHostKey = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIKwsTwZPO/8c4eY+5cBSo5ebMzhO7vFE022jEHTJsCWP";
     };
 
     gromit = {
       kind = "laptop";
       internalIndex = 5;
+      ageKey = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIKH+kHtoqGFH84oFXcxAf6D30ro7GiiB+vmJV97LAFyK";
+      userAgeKeys.niols = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOhzt241Z4OL+rQ7GnLdDACbDRZSWRBCRoS6mjdz6IHp";
     };
 
     helga = {
@@ -72,6 +84,8 @@ let
       ipv6 = "2a01:4f8:1c1c:42dc::1"; # in fact, we have the whole /64 subnet
       internalIndex = 2;
       cores = 2;
+      ageKey = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIEJ/uRv2CgOEl/5uh3KYHKWkjdVhV2d0vcxlnkbizmPT";
+      sshHostKey = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIEJ/uRv2CgOEl/5uh3KYHKWkjdVhV2d0vcxlnkbizmPT";
     };
 
     orianne = {
@@ -79,12 +93,37 @@ let
       ipv4 = "89.168.38.231";
       internalIndex = 3;
       cores = 2;
+      ageKey = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIBUAVk+u2veGt3xmwhsbNP8KVIcnnYmzoBbwswdIxKHO";
+      sshHostKey = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIBUAVk+u2veGt3xmwhsbNP8KVIcnnYmzoBbwswdIxKHO";
     };
   };
 
+  homes = {
+    headless-work.ageKey = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIGig5cE4wVex/vWblgiE2WLoLrJg3VYILan66fjqU2OW";
+  }
+  // (listToAttrs (
+    concatLists (
+      attrValues (
+        mapAttrs (
+          machine: meta:
+          attrValues (
+            mapAttrs (user: key: {
+              name = "${machine}-${user}";
+              value.ageKey = key;
+            }) (meta.userAgeKeys or { })
+          )
+        ) all
+      )
+    )
+  ));
+
+  sshKeys = {
+    niols = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIEElREJN0AC7lbp+5X204pQ5r030IbgCllsIxyU3iiKY";
+    github-actions = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIGABUFnP2eMV8NVMLzVw9cxl3HM5xjvIYq47IqAgb1N3";
+  };
 in
 {
-  inherit all;
+  inherit all homes sshKeys;
   laptops = filterAttrs (_: { kind, ... }: kind == "laptop") all;
   servers = filterAttrs (_: { kind, ... }: kind == "server") all;
 }

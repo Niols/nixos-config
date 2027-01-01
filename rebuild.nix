@@ -10,7 +10,6 @@
   ## custom arguments
   flakeRoot,
   servers ? ((import ./machines.nix).servers),
-  keys ? ((import ./keys/keys.nix).machines),
 }:
 
 let
@@ -23,7 +22,9 @@ let
 
   serverNames = attrNames servers;
   hostFor = name: servers.${name}.ipv4 or servers.${name}.ipv6 or "${name}.niols.fr";
-  knownHosts = concatStringsSep "\n" (map (name: "${hostFor name} ${keys.${name}}") serverNames);
+  knownHosts = concatStringsSep "\n" (
+    map (name: "${hostFor name} ${servers.${name}.sshHostKey}") serverNames
+  );
 
 in
 

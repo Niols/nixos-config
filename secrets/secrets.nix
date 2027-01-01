@@ -5,21 +5,21 @@ let
   mergeAttrs = x: y: x // y;
   concatMapAttrs = f: v: foldl' mergeAttrs { } (attrValues (mapAttrs f v));
 
-  keys = import ../keys/keys.nix;
+  machines = import ../machines.nix;
 in
 
 concatMapAttrs
   (name: machines: {
     "${name}.age".publicKeys = [
-      keys.niols.default
-      keys.secrets-backup
+      "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIEElREJN0AC7lbp+5X204pQ5r030IbgCllsIxyU3iiKY" # niols
+      "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIPrsOYfUF7HnWHuQ6GF7w0v+RpkaTdMrpkFX9lRUbox1" # backup
     ]
-    ++ machines;
+    ++ map (machine: machine.ageKey) machines;
   })
 
   (
-    with keys.homes;
-    with keys.machines;
+    with machines.all;
+    with machines.homes;
 
     {
       ############################################################################
