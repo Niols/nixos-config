@@ -95,11 +95,11 @@
         "topiary": "topiary"
       },
       "locked": {
-        "lastModified": 1797936738,
-        "narHash": "sha256-nicL+BiLZfEkqSuBwe6cM1z1kpmCsQyqPGBAMThxaAE=",
+        "lastModified": 1798806967,
+        "narHash": "sha256-xqFOGx60ioS0DdmQKK+xEUyoL0DzDleNHHiVWY6iSoM=",
         "owner": "niols",
         "repo": "dancelor",
-        "rev": "962b34e4b4c4364ae14d8db71d18cdfd18667534",
+        "rev": "acd9a6a9a6a1e55a0695ef8e0a7d67f89efed905",
         "type": "github"
       },
       "original": {
