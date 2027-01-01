@@ -13,7 +13,7 @@
   environment.systemPackages = config.x_niols.commonPackages;
 
   users.users.root.packages = with pkgs; [
-    busybox # for partprobe
+    parted # for partprobe
     gptfdisk # for sgdisk
     smartmontools # for smartctl
   ];
