@@ -59,8 +59,12 @@ in
             home = "/var/lib/ghost";
             # extraGroups = [ "wheel" ]; # for `sudo` ; FIXME: remove
             packages = with pkgs; [
-              nodejs_26
-              ghost-cli
+              nodejs_24
+              pnpm_11
+              (ghost-cli.override {
+                nodejs = nodejs_24;
+                pnpm_11 = pnpm_11;
+              })
             ];
           };
           users.groups.ghost = { };
