@@ -122,6 +122,7 @@
                   rm -f "$key"
                 '')
 
+                pkgs.age
                 pkgs.attic-client
                 pkgs.bind # provides the `tsig-keygen` utility
                 pkgs.borgbackup

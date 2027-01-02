@@ -59,10 +59,14 @@ in
   flake = {
     inherit secrets;
 
-    nixosModules.secrets.imports = [
-      inputs.agenix.nixosModules.default
-      commonModule
-    ];
+    nixosModules.secrets = {
+      imports = [
+        inputs.agenix.nixosModules.default
+        commonModule
+      ];
+
+      age.identityPaths = [ "/etc/age/host_key" ];
+    };
 
     homeModules.secrets =
       { config, ... }:
@@ -72,7 +76,7 @@ in
           commonModule
         ];
 
-        age.identityPaths = [ "${config.home.homeDirectory}/.ssh/id_hm_age" ];
+        age.identityPaths = [ "${config.home.homeDirectory}/.config/age/home_key" ];
 
         ## By default, `age.secretsDir` is `$XDG_RUNTIME_DIR/agenix`, with the
         ## variable actually in the string. This works in some places, but not
