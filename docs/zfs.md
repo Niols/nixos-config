@@ -112,7 +112,7 @@ The operation has completed successfully.
 # udevadm settle --timeout 120
 ```
 
-`sgdisk` comes from `gptfdisk` and `partprobe` from (among others) `busybox`.
+`sgdisk` comes from `gptfdisk` and `partprobe` from (among others) `parted`.
 
 Then proceed to attaching the new disks to their ZFS pool (see below).
 
