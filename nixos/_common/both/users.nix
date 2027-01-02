@@ -1,7 +1,7 @@
 {
   config,
   lib,
-  keys,
+  machines,
   ...
 }:
 
@@ -102,7 +102,7 @@ in
     ## keys or the additional GHA deployment key.
     (mkIf config.x_niols.isServer {
       users.users = genAttrs normalUsersAndRoot (_: {
-        openssh.authorizedKeys.keys = attrValues keys.niols ++ [ keys.github-actions ];
+        openssh.authorizedKeys.keys = attrValues machines.sshKeys;
       });
     })
   ];

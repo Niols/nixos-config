@@ -1,21 +1,17 @@
 {
-  keys,
   config,
   lib,
+  machines,
   ...
 }:
 
 let
   inherit (lib)
     mkIf
-    concatStringsSep
-    mapAttrsToList
     toFile
     ;
 
-  authKeys = toFile "uptermd-authorized-keys" (
-    concatStringsSep "\n" (mapAttrsToList (_: key: key) keys.niols)
-  );
+  authKeys = toFile "uptermd-authorized-keys" machines.sshKeys.niols;
 
 in
 {

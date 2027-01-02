@@ -19,7 +19,6 @@ let
     optional
     genAttrs'
     ;
-  keys = import ../keys/keys.nix;
 
   remoteSshAuthSock = home: "${home}/.ssh/auth.sock";
 
@@ -96,7 +95,7 @@ in
               IdentityFile = "~/.ssh/id_niols";
               ForwardAgent = true; # those are our machines, we trust them
               UserKnownHostsFile = toFile "${server}-known_hosts" (
-                concatMapStringsSep "\n" (ip: "${ip} ${keys.machines.${server}}") (ips ++ [ fqdn ])
+                concatMapStringsSep "\n" (ip: "${ip} ${machines.servers.${server}.sshHostKey}") (ips ++ [ fqdn ])
               );
             };
 

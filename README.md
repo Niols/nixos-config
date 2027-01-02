@@ -36,6 +36,3 @@
   world to run. [`secrets/secrets.nix`](./secrets/secrets.nix) maps secrets to
   machines, and [`secrets/flake-part.nix`](./secrets/flake-part.nix) defines the
   NixOS and Home modules injecting them in my configurations.
-
-- [`keys/`](./keys) contains the public key of my various devices. This is used,
-  among other things, for secrets management.

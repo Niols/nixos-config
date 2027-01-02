@@ -37,7 +37,6 @@ let
       { config, ... }:
       {
         imports = [
-          self.nixosModules.keys
           self.nixosModules.secrets
           self.nixosModules.${name}
           inputs.home-manager.nixosModules.home-manager

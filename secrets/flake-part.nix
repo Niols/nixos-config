@@ -15,7 +15,7 @@ let
     ;
 
   secrets = import ./secrets.nix;
-  keys = import ../keys/keys.nix;
+  machines = import ../machines.nix;
 
   commonModule =
     { config, osConfig, ... }:
@@ -35,10 +35,10 @@ let
         // (
           if !(config ? home) then
             ## NixOS configuration
-            { default = keys.machines.${config.x_niols.thisMachinesName}; }
+            { default = machines.all.${config.x_niols.thisMachinesName}.ageKey; }
           else if osConfig != null then
             ## Home configuration where HM comes from NixOS module
-            { default = keys.homes."${osConfig.x_niols.thisMachinesName}-${config.home.username}"; }
+            { default = machines.all.${osConfig.x_niols.thisMachinesName}.userAgeKeys.${config.home.username}; }
           else
             { }
         );
@@ -59,10 +59,14 @@ in
   flake = {
     inherit secrets;
 
-    nixosModules.secrets.imports = [
-      inputs.agenix.nixosModules.default
-      commonModule
-    ];
+    nixosModules.secrets = {
+      imports = [
+        inputs.agenix.nixosModules.default
+        commonModule
+      ];
+
+      age.identityPaths = [ "/etc/age/host_key" ];
+    };
 
     homeModules.secrets =
       { config, ... }:
@@ -72,7 +76,7 @@ in
           commonModule
         ];
 
-        age.identityPaths = [ "${config.home.homeDirectory}/.ssh/id_hm_age" ];
+        age.identityPaths = [ "${config.home.homeDirectory}/.config/age/home_key" ];
 
         ## By default, `age.secretsDir` is `$XDG_RUNTIME_DIR/agenix`, with the
         ## variable actually in the string. This works in some places, but not

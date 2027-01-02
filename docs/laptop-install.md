@@ -45,7 +45,7 @@ Gen 13 in September 2025.
    ```
 
 4. If this is a new target machine:
-   1. Generate a new SSH host key pair, add the public key to the repository:
+   1. Generate a new SSH host key pair, add the public key to `machines.nix`:
 
       ```console
       $ ssh-keygen -t ed25519 -f ssh_host_ed25519_key -N ''
@@ -54,7 +54,19 @@ Gen 13 in September 2025.
       $ cp ssh_host_ed25519_key.pub keys/machines/<machine>.pub
       ```
 
-   2. Figure out the interface names and set `x_niols.thisLaptopsWifiInterface`
+   2. Generate a new Age host key pair, add the public key to `machines.nix`:
+
+      ```console
+      $ mkdir /etc/age
+      $ age-keygen -o /etc/age/host_key
+      Public key: age1[...]
+      $ cat /etc/age/host_key
+      # created: 2027-01-02T16:30:10+01:00
+      # public key: age1[...]
+      AGE-SECRET-KEY-[...]
+      ```
+
+   3. Figure out the interface names and set `x_niols.thisLaptopsWifiInterface`
       accordingly.
 
       ```console
@@ -65,14 +77,14 @@ Gen 13 in September 2025.
       $ vi nixos/<machine>.nix
       ```
 
-   3. Commit and push those changes. Beware NOT to push the private key.
+   4. Commit and push those changes. Beware NOT to push the private key.
 
       ```console
       $ git config user.name <name>
       $ git config user.email <email>
-      $ git add keys
-      $ git commit --message='Add <machine> public key'
-      $ git add nixos/<machine>.nix
+      $ git add machines.nix
+      $ git commit --message='Add <machine> public keys'
+      $ git add <machine>.nix
       $ git commit --message='Add <machine> WiFi interface'
       $ git push
       ```
@@ -95,7 +107,7 @@ Gen 13 in September 2025.
       A classic personal token is easier to create and shorter to copy. Make
       sure it has the required scopes above.
 
-   4. On another machine, pull the new public key, update `secrets/secrets.nix`
+   5. On another machine, pull the new public key, update `secrets/secrets.nix`
       to add the new machine wherever necessary, potentially adding secrets. An
       easy method is to look where other laptops are used an mimmick them. As of
       September 2025, this involves creating secrets for Syncthing. Rekey the
